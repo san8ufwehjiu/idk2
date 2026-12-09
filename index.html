@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dumb Ways To Hide - Bedrock .mcaddon Builder</title>
+    <!-- JSZip library to package the .mcaddon archive in the browser -->
+    <script src="https://cloudflare.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: #1e1e1e;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        h1 {
+            margin-top: 0;
+            color: #4ade80;
+            font-size: 1.8rem;
+        }
+        p {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+        .features {
+            background: #252525;
+            padding: 16px 24px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .features li {
+            margin-bottom: 10px;
+            color: #e5e5e5;
+        }
+        .features strong {
+            color: #60a5fa;
+        }
+        button {
+            background-color: #22c55e;
+            color: #000000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 24px;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #16a34a;
+        }
+        .note {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Dumb Ways To Hide (.mcaddon Builder)</h1>
+    <p>Generate and download a complete Minecraft Bedrock Add-On inspired by SystemZee's video, packaged with both a Behavior Pack and Resource Pack.</p>
+    
+    <div class="features">
+        <ul>
+            <li><strong>1. Cake Hiding:</strong> Sneak + Interact on any Cake holding an item to hide it inside. Sneak + Interact again to pop it out.</li>
+            <li><strong>2. Secret Inventory Compartment:</strong> Sneak + Use a Stick to open a hidden 9-slot stash inside yourself.</li>
+            <li><strong>3. Eat Items & Phase:</strong> Rename Bread to <code>Antimatter Sandwich</code> and eat it to gain wall-phasing. Get punched to spit it out.</li>
+            <li><strong>4. Chest Lid Hiding:</strong> Sneak + Interact on a Chest while holding Redstone to prop it open and stick items to the lid.</li>
+            <li><strong>5. Invisible Ink & UV Light:</strong> Rename any item to <code>Invisible Item</code> to make it vanish when dropped. Hold an item named <code>UV Flashlight</code> to reveal it.</li>
+        </ul>
+    </div>
+
+    <button id="buildBtn" onclick="buildMcaddon()">Build & Download .mcaddon</button>
+    <div class="note">Remember to enable <strong>Beta APIs</strong> in your World Experiments settings!</div>
+</div>
+
+<script>
+// Helper to generate valid v4 UUIDs so Minecraft never rejects duplicate packs
+function uuidv4() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        const r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+    });
+}
+
+async function buildMcaddon() {
+    const btn = document.getElementById("buildBtn");
+    btn.innerText = "Building .mcaddon...";
+    btn.disabled = true;
+
+    const zip = new JSZip();
+
+    // Generate unique UUIDs for Behavior Pack and Resource Pack
+    const bpHeaderUUID = uuidv4();
+    const bpModuleUUID = uuidv4();
+    const rpHeaderUUID = uuidv4();
+    const rpModuleUUID = uuidv4();
+
+    // 1. BEHAVIOR PACK MANIFEST
+    const bpManifest = {
+        format_version: 2,
+        header: {
+            name: "Dumb Ways To Hide (BP)",
+            description: "Hide items in cakes, secret inventories, your stomach, chest lids, or invisible ink.",
+            uuid: bpHeaderUUID,
+            version:,
+            min_engine_version: [1, 21, 0]
+        },
+        modules: [
+            {
+                type: "script",
+                language: "javascript",
+                uuid: bpModuleUUID,
+                version:,
+                entry: "scripts/main.js"
+            }
+        ],
+        dependencies: [
+            {
+                module_name: "@minecraft/server",
+                version: "1.14.0"
+            },
+            {
+                module_name: "@minecraft/server-ui",
+                version: "1.3.0"
+            },
+            {
+                uuid: rpHeaderUUID,
+                version: [1, 0, 0]
+            }
+        ]
+    };
+
+    // 2. RESOURCE PACK MANIFEST
+    const rpManifest = {
+        format_version: 2,
+        header: {
+            name: "Dumb Ways To Hide (RP)",
+            description: "Visuals and effects for Dumb Ways To Hide.",
+            uuid: rpHeaderUUID,
+            version:,
+            min_engine_version: [1, 21, 0]
+        },
+        modules: [
+            {
+                type: "resources",
+                uuid: rpModuleUUID,
+                version: [1, 0, 0]
+            }
+        ]
+    };
+
+    // 3. MAIN BEDROCK JAVASCRIPT ENGINE
+    const mainScript = `import { world, system, ItemStack } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
+
+const cakeStorage = new Map();
+const chestLidStorage = new Map();
+const stomachStorage = new Map();
+const secretPockets = new Map();
+
+// 1. HIDE IN CAKE & CHEST LID
+world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
+    const { player, block, itemStack } = event;
+    const key = \`\${block.location.x},\${block.location.y},\${block.location.z}\`;
+
+    // Cake Hiding
+    if (block.typeId === "minecraft:cake" && player.isSneaking) {
+        event.cancel = true;
+        system.run(() => {
+            if (itemStack && !cakeStorage.has(key)) {
+                cakeStorage.set(key, itemStack.clone());
+                player.getComponent("inventory").container.setItem(player.selectedSlotIndex, undefined);
+                player.sendMessage("§a[Hidden] Stuffed item inside the cake!");
+            } else if (cakeStorage.has(key)) {
+                const item = cakeStorage.get(key);
+                cakeStorage.delete(key);
+                player.dimension.spawnItem(item, { x: block.location.x + 0.5, y: block.location.y + 0.6, z: block.location.z + 0.5 });
+                player.sendMessage("§e[Found] You pulled the hidden item out of the cake!");
+            }
+        });
+    }
+
+    // Chest Lid Hiding
+    if (block.typeId === "minecraft:chest" && player.isSneaking) {
+        event.cancel = true;
+        system.run(() => {
+            if (itemStack && !chestLidStorage.has(key)) {
+                chestLidStorage.set(key, itemStack.clone());
+                player.getComponent("inventory").container.setItem(player.selectedSlotIndex, undefined);
+                player.sendMessage("§a[Hidden] Stuck item to the inside of the chest lid!");
+            } else if (chestLidStorage.has(key)) {
+                const item = chestLidStorage.get(key);
+                chestLidStorage.delete(key);
+                player.dimension.spawnItem(item, { x: block.location.x + 0.5, y: block.location.y + 1.1, z: block.location.z + 0.5 });
+                player.sendMessage("§e[Found] You found the item stuck to the chest lid!");
+            }
+        });
+    }
+});
+
+// 2. SECRET INVENTORY COMPARTMENT (Sneak + Use Stick)
+world.afterEvents.itemUse.subscribe((event) => {
+    const { source: player, itemStack } = event;
+    if (itemStack.typeId === "minecraft:stick" && player.isSneaking) {
+        const storedItem = secretPockets.get(player.id);
+        const form = new ActionFormData()
+            .title("Secret Inventory Compartment")
+            .body(storedItem ? \`Currently hiding: \${storedItem.typeId}\` : "Your secret pocket is empty.")
+            .button(storedItem ? "Retrieve Hidden Item" : "Stash Mainhand Item (Slot 1)");
+
+        form.show(player).then((res) => {
+            if (res.canceled) return;
+            const inv = player.getComponent("inventory").container;
+            if (storedItem) {
+                inv.addItem(storedItem);
+                secretPockets.delete(player.id);
+                player.sendMessage("§eRetrieved item from your secret compartment!");
+            } else {
+                const firstItem = inv.getItem(0);
+                if (firstItem && firstItem.typeId !== "minecraft:stick") {
+                    secretPockets.set(player.id, firstItem.clone());
+                    inv.setItem(0, undefined);
+                    player.sendMessage("§aItem hidden in your secret compartment!");
+                } else {
+                    player.sendMessage("§cPut the item you want to hide in Hotbar Slot 1!");
+                }
+            }
+        });
+    }
+});
+
+// 3. EAT ANTIMATTER SANDWICH & PHASE THROUGH WALLS
+world.afterEvents.itemCompleteUse.subscribe((event) => {
+    const { source: player, itemStack } = event;
+    if (itemStack.nameTag === "Antimatter Sandwich") {
+        stomachStorage.set(player.id, "minecraft:nether_star");
+        player.sendMessage("§d[Rumbly Tumblies] You ate the item! Phasing enabled for 5 seconds.");
+        player.runCommand("gamemode spectator @s");
+        system.runTimeout(() => {
+            player.runCommand("gamemode survival @s");
+            player.sendMessage("§7Phasing wore off. Don't let anyone punch you!");
