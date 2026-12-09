@@ -1,264 +1,559 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Combine Anything & Mobs - Bedrock .mcaddon Builder</title>
-    <script src="https://cloudflare.com"></script>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #121212;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-        .card {
-            background: #1e1e1e;
-            border: 2px solid #333;
-            border-radius: 12px;
-            padding: 32px;
-            max-width: 650px;
-            width: 100%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        h1 {
-            margin-top: 0;
-            color: #f97316;
-            font-size: 1.8rem;
-        }
-        p {
-            color: #cccccc;
-            line-height: 1.6;
-        }
-        .features {
-            background: #252525;
-            padding: 16px 24px;
-            border-radius: 8px;
-            margin: 20px 0;
-            max-height: 340px;
-            overflow-y: auto;
-        }
-        .features li {
-            margin-bottom: 10px;
-            color: #e5e5e5;
-            font-size: 0.95rem;
-        }
-        .features strong {
-            color: #fb923c;
-        }
-        button {
-            background-color: #f97316;
-            color: #000000;
-            font-weight: bold;
-            font-size: 1.1rem;
-            border: none;
-            border-radius: 8px;
-            padding: 16px 24px;
-            width: 100%;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        button:hover {
-            background-color: #ea580c;
-        }
-        .note {
-            font-size: 0.85rem;
-            color: #888;
-            margin-top: 16px;
-            text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combine Anything - Bedrock 26.70</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;min-height:100vh;
+ background:#101014;color:white;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ display:flex;justify-content:center;align-items:center
+}
+.card{
+ width:100%;max-width:680px;background:#1d1d24;
+ border:2px solid #393943;border-radius:16px;
+ padding:25px;box-shadow:0 10px 35px #0008
+}
+h1{color:#fb923c;font-size:26px}
+p{color:#ccc;line-height:1.6}
+.features{
+ background:#292932;padding:15px 22px;
+ border-radius:10px;margin:20px 0
+}
+li{margin:12px 0;color:#eee}
+strong{color:#fb923c}
+button{
+ width:100%;padding:17px;border:0;border-radius:9px;
+ background:#f97316;color:#111;font-size:17px;
+ font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5}
+.note{text-align:center;color:#999;font-size:12px;margin-top:15px}
+#status{color:#86efac;text-align:center;margin-top:15px}
+</style>
 </head>
 <body>
-
 <div class="card">
-    <h1>Combine Anything & Mobs (.mcaddon Builder)</h1>
-    <p>Build and download a Minecraft Bedrock Add-On featuring an upgradeable Piston Combiner Machine and iconic fusions from PrestonPlayz's video.</p>
-    
-    <div class="features">
-        <ul>
-            <li><strong>Piston Combiner & Shop:</strong> Sneak + Use a <code>Stick</code> to open the Combiner UI or upgrade your Pistons using XP levels.</li>
-            <li><strong>Tier 1 (Basic Pistons - 0 XP):</strong>
-                <br>• <em>Pickaxe + Minecart:</em> Spawns a <code>Mine Blade</code> that auto-drives and mines nearby blocks.
-                <br>• <em>Iron Chestplate + Stonecutter:</em> Grants <code>Razor Armor</code>—damages any mob you walk into.
-                <br>• <em>Shield + Snowball:</em> Throw a snowball to deploy a protective glass <code>Shield Dome</code>.
-            </li>
-            <li><strong>Tier 2 (Iron Pistons - 10 XP):</strong>
-                <br>• <em>Villager + Slow Falling Potion:</em> Spawns a flying <code>Villager Copter</code> you can ride.
-                <br>• <em>Chorus Fruit + Clock:</em> Gives the <code>Fruit of Time</code>—eat it to freeze all mobs in time for 6 seconds.
-                <br>• <em>Water Bucket + Lava Bucket:</em> Creates an <code>Error Bucket</code> that zaps nearby mobs for massive XP.
-            </li>
-            <li><strong>Tier 3 (Diamond Pistons - 30 XP):</strong>
-                <br>• <em>Spyglass + Fire Charge + Bow:</em> Grants a long-range explosive <code>Sniper Rifle</code>.
-                <br>• <em>Sword + Beacon + Piston:</em> Grants the <code>Long Saber</code> with massive melee reach.
-                <br>• <em>Ender Pearl + End Crystal + Mace:</em> Grants the <code>Ender Hammer</code>—launches you sky-high and smashes on landing.
-            </li>
-            <li><strong>Tier 4 (Cosmic Pistons - 100 XP):</strong>
-                <br>• <em>Bedrock + Elytra:</em> Grants a <code>Bomber Jetpack</code> that drops TNT when you sneak mid-air.
-                <br>• <em>Bedrock + Rainbow Wool:</em> Spawns the <code>Super Block</code> black hole that pulls in and destroys everything nearby.
-            </li>
-        </ul>
-    </div>
+<h1>⚙ Combine Anything & Mobs</h1>
+<p>Custom Minecraft Bedrock 26.70 addon generator.</p>
 
-    <button id="buildBtn" onclick="buildMcaddon()">Build & Download CombineEverything.mcaddon</button>
-    <div class="note">Enable <strong>Beta APIs</strong> under World Settings &gt; Experiments before loading!</div>
+<div class="features">
+<h3>⚙ Four Piston Tiers</h3>
+<ul>
+<li><strong>Tier 1:</strong> Mine Compass, Guardian Armor, Dome Charm.</li>
+<li><strong>Tier 2:</strong> Copter Charm, Time Fruit, Prism Bucket.</li>
+<li><strong>Tier 3:</strong> Star Viewer, Speed Ribbon, Bounce Boots.</li>
+<li><strong>Tier 4:</strong> Sky Jetpack, Orbit Beacon.</li>
+</ul>
+<h3>Included</h3>
+<ul>
+<li>Custom pixel-art PNG textures for every item.</li>
+<li>Working combiner and XP upgrade menus.</li>
+<li>11 custom items with individual abilities.</li>
+<li>Resource pack and behavior pack.</li>
+<li>One combined .mcaddon download.</li>
+</ul>
+</div>
+
+<button id="buildBtn" onclick="buildMcaddon()">
+Build & Download CombineEverything.mcaddon
+</button>
+<div id="status"></div>
+<div class="note">
+Minecraft Bedrock 26.70 · GitHub Pages · JSZip 3.10.1
+</div>
 </div>
 
 <script>
-function uuidv4() {
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-        const r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-    });
+const NS="combine";
+const ITEMS=[
+ {id:"mine_compass",name:"Mine Compass",tier:1,color:"#35d5a0",power:"haste"},
+ {id:"guardian_armor",name:"Guardian Armor",tier:1,color:"#45a5ff",power:"resistance"},
+ {id:"dome_charm",name:"Dome Charm",tier:1,color:"#b8edff",power:"dome"},
+ {id:"copter_charm",name:"Copter Charm",tier:2,color:"#f3d66b",power:"copter"},
+ {id:"time_fruit",name:"Fruit of Time",tier:2,color:"#9c62ee",power:"time"},
+ {id:"prism_bucket",name:"Prism Bucket",tier:2,color:"#45e7ef",power:"prism"},
+ {id:"star_viewer",name:"Star Viewer",tier:3,color:"#f7e88b",power:"vision"},
+ {id:"speed_ribbon",name:"Speed Ribbon",tier:3,color:"#ff823e",power:"speed"},
+ {id:"bounce_boots",name:"Bounce Boots",tier:3,color:"#61db75",power:"bounce"},
+ {id:"sky_jetpack",name:"Sky Jetpack",tier:4,color:"#55c8ed",power:"jetpack"},
+ {id:"orbit_beacon",name:"Orbit Beacon",tier:4,color:"#d28aff",power:"orbit"}
+];
+
+const RECIPES=[
+ {name:"Pickaxe + Minecart",item:"mine_compass",tier:1},
+ {name:"Iron Chestplate + Stonecutter",item:"guardian_armor",tier:1},
+ {name:"Shield + Snowball",item:"dome_charm",tier:1},
+ {name:"Villager + Slow Falling Potion",item:"copter_charm",tier:2},
+ {name:"Chorus Fruit + Clock",item:"time_fruit",tier:2},
+ {name:"Water Bucket + Lava Bucket",item:"prism_bucket",tier:2},
+ {name:"Spyglass + Fire Charge + Bow",item:"star_viewer",tier:3},
+ {name:"Sword + Beacon + Piston",item:"speed_ribbon",tier:3},
+ {name:"Ender Pearl + End Crystal + Mace",item:"bounce_boots",tier:3},
+ {name:"Bedrock + Elytra",item:"sky_jetpack",tier:4},
+ {name:"Bedrock + Rainbow Wool",item:"orbit_beacon",tier:4}
+];
+
+function uuid(){
+ return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{
+ const r=Math.random()*16|0;
+ return (c==="x"?r:(r&3|8)).toString(16);
+ });
 }
 
-async function buildMcaddon() {
-    const btn = document.getElementById("buildBtn");
-    btn.innerText = "Building .mcaddon...";
-    btn.disabled = true;
+function makeTexture(color,seed){
+ const c=document.createElement("canvas");
+ c.width=32;c.height=32;
+ const ctx=c.getContext("2d");
+ ctx.clearRect(0,0,32,32);
 
-    const zip = new JSZip();
+ // Pixel-art item background
+ ctx.fillStyle="#202434";
+ ctx.fillRect(5,5,22,22);
+ ctx.fillStyle=color;
+ ctx.fillRect(8,8,16,16);
+ ctx.fillStyle="#ffffff";
+ ctx.fillRect(11,10,4,4);
+ ctx.fillStyle="#ffffff99";
+ ctx.fillRect(18,17,4,4);
+ ctx.fillStyle="#171a27";
+ ctx.fillRect(8,23,16,3);
+ ctx.fillStyle=color;
+ ctx.fillRect(12,3,8,3);
+ ctx.fillRect(3,12,3,8);
+ ctx.fillRect(26,12,3,8);
 
-    const bpHeaderUUID = uuidv4();
-    const bpModuleUUID = uuidv4();
-    const rpHeaderUUID = uuidv4();
-    const rpModuleUUID = uuidv4();
+ // Unique pixels for each item
+ for(let i=0;i<seed+3;i++){
+   const x=(i*7+seed*3)%32;
+   const y=(i*11+seed*5)%32;
+   ctx.fillStyle=i%2?"#ffffff":"#151827";
+   ctx.fillRect(x,y,2,2);
+ }
+ return c.toDataURL("image/png");
+}
 
-    // 1. BEHAVIOR PACK MANIFEST
-    const bpManifest = {
-        format_version: 2,
-        header: {
-            name: "Combine Anything & Mobs (BP)",
-            description: "Combine items, blocks, and mobs with upgradeable pistons!",
-            uuid: bpHeaderUUID,
-            version:,
-            min_engine_version: [1, 21, 0]
-        },
-        modules: [
-            {
-                type: "script",
-                language: "javascript",
-                uuid: bpModuleUUID,
-                version:,
-                entry: "scripts/main.js"
-            }
-        ],
-        dependencies: [
-            { module_name: "@minecraft/server", version: "1.14.0" },
-            { module_name: "@minecraft/server-ui", version: "1.3.0" },
-            { uuid: rpHeaderUUID, version: [1, 0, 0] }
-        ]
-    };
+async function pngBlob(data){
+ return await (await fetch(data)).blob();
+}
 
-    // 2. RESOURCE PACK MANIFEST
-    const rpManifest = {
-        format_version: 2,
-        header: {
-            name: "Combine Anything & Mobs (RP)",
-            description: "Resource pack for Combine Anything & Mobs.",
-            uuid: rpHeaderUUID,
-            version:,
-            min_engine_version: [1, 21, 0]
-        },
-        modules: [
-            {
-                type: "resources",
-                uuid: rpModuleUUID,
-                version: [1, 0, 0]
-            }
-        ]
-    };
+async function buildMcaddon(){
+ const btn=document.getElementById("buildBtn");
+ const status=document.getElementById("status");
 
-    // 3. MAIN BEDROCK JAVASCRIPT ENGINE
-    const mainScript = `import { world, system, ItemStack } from "@minecraft/server";
+ if(!window.JSZip){
+   status.textContent="JSZip failed to load. Check your internet connection.";
+   return;
+ }
+
+ btn.disabled=true;
+ status.textContent="Building your addon...";
+
+ try{
+ const zip=new JSZip();
+ const bp=zip.folder("CombineAnything_BP");
+ const rp=zip.folder("CombineAnything_RP");
+
+ const bpHeader=uuid();
+ const bpModule=uuid();
+ const rpHeader=uuid();
+ const rpModule=uuid();
+
+ // BEHAVIOR PACK MANIFEST
+ const bpManifest={
+  format_version:2,
+  header:{
+   name:"Combine Anything - Behavior",
+   description:"Four-tier piston combiner and 11 custom items.",
+   uuid:bpHeader,
+   version:[1,0,0],
+   min_engine_version:[1,26,70]
+  },
+  modules:[
+   {
+    type:"data",
+    uuid:uuid(),
+    version:[1,0,0]
+   },
+   {
+    type:"script",
+    language:"javascript",
+    uuid:bpModule,
+    version:[1,0,0],
+    entry:"scripts/main.js"
+   }
+  ],
+  dependencies:[
+   {module_name:"@minecraft/server",version:"2.12.0"},
+   {module_name:"@minecraft/server-ui",version:"2.4.0"},
+   {uuid:rpHeader,version:[1,0,0]}
+  ]
+ };
+
+ // RESOURCE PACK MANIFEST
+ const rpManifest={
+  format_version:2,
+  header:{
+   name:"Combine Anything - Resources",
+   description:"Custom pixel textures for Combine Anything.",
+   uuid:rpHeader,
+   version:[1,0,0],
+   min_engine_version:[1,26,70]
+  },
+  modules:[
+   {type:"resources",uuid:rpModule,version:[1,0,0]}
+  ]
+ };
+
+ bp.file("manifest.json",JSON.stringify(bpManifest,null,2));
+ rp.file("manifest.json",JSON.stringify(rpManifest,null,2));
+
+ // ITEM TEXTURES
+ const textureData={};
+ const language=[];
+
+ const textureFolder=rp.folder("textures/items");
+ const itemFolder=bp.folder("items");
+
+ for(let i=0;i<ITEMS.length;i++){
+   const item=ITEMS[i];
+   const key=NS+":"+item.id;
+   const texture=makeTexture(item.color,i+1);
+
+   textureData[key]={
+     textures:"textures/items/"+item.id
+   };
+
+   textureFolder.file(item.id+".png",await pngBlob(texture));
+
+   language.push("item."+key+"="+item.name);
+
+   const definition={
+    format_version:"1.26.70",
+    "minecraft:item":{
+     description:{
+      identifier:key,
+      menu_category:{category:"items"}
+     },
+     components:{
+      "minecraft:icon":key,
+      "minecraft:max_stack_size":16,
+      "minecraft:use_modifiers":{
+       use_duration:0.1,
+       movement_modifier:1
+      }
+     }
+    }
+   };
+
+   itemFolder.file(item.id+".json",JSON.stringify(definition,null,2));
+ }
+
+ rp.folder("textures").file("item_texture.json",JSON.stringify({
+  resource_pack_name:"Combine Anything",
+  texture_name:"atlas.items",
+  texture_data:textureData
+ },null,2));
+
+ rp.folder("texts").file("languages.json",JSON.stringify(["en_US"]));
+ rp.folder("texts").file("en_US.lang",language.join("\n"));
+
+ // CUSTOM PACK ICON
+ const icon=makeTexture("#f97316",25);
+ rp.file("pack_icon.png",await pngBlob(icon));
+ bp.file("pack_icon.png",await pngBlob(icon));
+
+ // MAIN SCRIPT
+ const script=`
+import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 
-const playerTier = new Map();
-let timeStopped = false;
-let timeStopEndTick = 0;
+const NS="combine";
+const ITEMS=${JSON.stringify(ITEMS)};
+const RECIPES=${JSON.stringify(RECIPES)};
 
-function getTier(player) {
-    return playerTier.get(player.id) || 1;
+const tiers=new Map();
+
+function getTier(player){
+ return tiers.get(player.id)||1;
 }
 
-// OPEN COMBINER & PISTON SHOP (Sneak + Use Stick)
-world.afterEvents.itemUse.subscribe((event) => {
-    const { source: player, itemStack } = event;
-    if (itemStack.typeId === "minecraft:stick" && player.isSneaking) {
-        openMainMenu(player);
+function giveItem(player,id){
+ try{
+  const inventory=player.getComponent("minecraft:inventory");
+  if(!inventory) return false;
+  const container=inventory.container;
+  if(!container) return false;
+
+  const stack={
+   typeId:NS+":"+id,
+   amount:1
+  };
+
+  const item=new ItemStack(stack.typeId,stack.amount);
+  const leftover=container.addItem(item);
+
+  if(leftover){
+   player.dimension.spawnItem(leftover,player.location);
+  }
+  return true;
+ }catch(e){
+  player.sendMessage("Could not give item: "+e);
+  return false;
+ }
+}
+
+import { ItemStack } from "@minecraft/server";
+
+function mainMenu(player){
+ const tier=getTier(player);
+
+ const names=[
+  "","Basic Pistons","Iron Pistons",
+  "Diamond Pistons","Cosmic Pistons"
+ ];
+
+ new ActionFormData()
+ .title("§6Piston Combiner Machine")
+ .body(
+  "Machine: §e"+names[tier]+
+  "\\n§fTier: §a"+tier+
+  "\\n§fXP Level: §b"+player.level+
+  "\\n\\nChoose an option."
+ )
+ .button("§6Combine Items / Mobs")
+ .button("§bUpgrade Piston Machine")
+ .show(player).then(res=>{
+  if(res.canceled)return;
+  if(res.selection===0)combineMenu(player);
+  if(res.selection===1)shopMenu(player);
+ }).catch(()=>{});
+}
+
+function shopMenu(player){
+ const tier=getTier(player);
+
+ new ActionFormData()
+ .title("Piston Upgrade Shop")
+ .body("Current tier: "+tier+"\\nXP level: "+player.level)
+ .button("Tier 2 - Iron Pistons | 10 XP")
+ .button("Tier 3 - Diamond Pistons | 30 XP")
+ .button("Tier 4 - Cosmic Pistons | 100 XP")
+ .show(player).then(res=>{
+  if(res.canceled)return;
+
+  const costs=[10,30,100];
+  const target=res.selection+2;
+  const cost=costs[res.selection];
+
+  if(tier>=target){
+   player.sendMessage("§eYou already unlocked this tier!");
+   return;
+  }
+
+  if(player.level<cost){
+   player.sendMessage("§cYou need "+cost+" XP levels.");
+   return;
+  }
+
+  player.addLevels(-cost);
+  tiers.set(player.id,target);
+  player.sendMessage("§aPiston machine upgraded to tier "+target+"!");
+  player.playSound("random.levelup");
+ });
+}
+
+function combineMenu(player){
+ const tier=getTier(player);
+ const form=new ActionFormData()
+ .title("Choose a Combination")
+ .body("Unlocked tier: "+tier);
+
+ for(const recipe of RECIPES){
+  form.button(
+   "[T"+recipe.tier+"] "+recipe.name+
+   "\\n"+ITEMS.find(i=>i.id===recipe.item).name
+  );
+ }
+
+ form.show(player).then(res=>{
+  if(res.canceled)return;
+
+  const recipe=RECIPES[res.selection];
+  if(!recipe)return;
+
+  if(tier<recipe.tier){
+   player.sendMessage("§cUpgrade your pistons first!");
+   return;
+  }
+
+  giveItem(player,recipe.item);
+  player.sendMessage("§aCreated: "+ITEMS.find(i=>i.id===recipe.item).name);
+  player.playSound("random.levelup");
+ });
+}
+
+function particles(player){
+ try{
+  const p=player.location;
+  for(let i=0;i<12;i++){
+   const angle=i*Math.PI/6;
+   player.dimension.spawnParticle(
+    "minecraft:totem_particle",
+    {x:p.x+Math.cos(angle)*1.5,y:p.y+1,z:p.z+Math.sin(angle)*1.5}
+   );
+  }
+ }catch(e){}
+}
+
+function usePower(player,power){
+ switch(power){
+
+ case "haste":
+  player.addEffect("haste",20*30,{amplifier:2,showParticles:true});
+  player.sendMessage("§aMining Compass activated!");
+  break;
+
+ case "resistance":
+  player.addEffect("resistance",20*20,{amplifier:2,showParticles:true});
+  player.sendMessage("§bGuardian protection activated!");
+  particles(player);
+  break;
+
+ case "dome":
+  player.addEffect("resistance",20*12,{amplifier:3,showParticles:true});
+  particles(player);
+  player.sendMessage("§bShield Dome protection activated!");
+  break;
+
+ case "copter":
+  player.addEffect("slow_falling",20*25,{amplifier:0,showParticles:true});
+  player.addEffect("jump_boost",20*15,{amplifier:2,showParticles:true});
+  player.sendMessage("§eCopter flight boost!");
+  particles(player);
+  break;
+
+ case "time":
+  player.sendMessage("§dTime has slowed around you!");
+  try{
+   const entities=player.dimension.getEntities({
+    location:player.location,
+    maxDistance:8
+   });
+   for(const entity of entities){
+    if(entity.id!==player.id && entity.typeId!=="minecraft:player"){
+     try{
+      entity.addEffect("slowness",120,{amplifier:10,showParticles:true});
+     }catch(e){}
     }
+   }
+  }catch(e){}
+  particles(player);
+  break;
+
+ case "prism":
+  player.addEffect("night_vision",20*60,{amplifier:0,showParticles:true});
+  player.addEffect("glowing",20*15,{amplifier:0,showParticles:true});
+  particles(player);
+  player.sendMessage("§bPrism energy activated!");
+  break;
+
+ case "vision":
+  player.addEffect("night_vision",20*90,{amplifier:0,showParticles:true});
+  player.sendMessage("§eStar Viewer activated!");
+  break;
+
+ case "speed":
+  player.addEffect("speed",20*25,{amplifier:3,showParticles:true});
+  particles(player);
+  player.sendMessage("§6Speed Ribbon activated!");
+  break;
+
+ case "bounce":
+  player.addEffect("jump_boost",20*30,{amplifier:3,showParticles:true});
+  player.sendMessage("§aBounce Boots activated!");
+  break;
+
+ case "jetpack":
+  player.addEffect("slow_falling",20*30,{amplifier:0,showParticles:true});
+  player.addEffect("jump_boost",20*25,{amplifier:4,showParticles:true});
+  particles(player);
+  player.sendMessage("§bSky Jetpack activated!");
+  break;
+
+ case "orbit":
+  player.addEffect("glowing",20*30,{amplifier:0,showParticles:true});
+  player.addEffect("resistance",20*20,{amplifier:1,showParticles:true});
+  particles(player);
+  player.sendMessage("§dOrbit Beacon activated!");
+  break;
+ }
+}
+
+// Sneak + use stick opens the machine.
+world.afterEvents.itemUse.subscribe(event=>{
+ const player=event.source;
+ if(!player || player.typeId!=="minecraft:player")return;
+
+ if(event.itemStack.typeId==="minecraft:stick" && player.isSneaking){
+  mainMenu(player);
+  return;
+ }
+
+ if(event.itemStack.typeId.startsWith(NS+":")){
+  const id=event.itemStack.typeId.split(":")[1];
+  const item=ITEMS.find(i=>i.id===id);
+  if(item)usePower(player,item.power);
+ }
 });
 
-function openMainMenu(player) {
-    const tier = getTier(player);
-    const tierNames = ["", "Basic Pistons", "Iron Pistons", "Diamond Pistons", "Cosmic Pistons"];
-    const form = new ActionFormData()
-        .title("Piston Combiner Machine")
-        .body(\`Current Machine: §6\${tierNames[tier]} (Tier \${tier})\\n§fYour XP Level: §a\${player.level}\`)
-        .button("Combine Items / Mobs")
-        .button("Upgrade Piston Machine");
+world.afterEvents.playerSpawn.subscribe(event=>{
+ if(event.initialSpawn){
+  system.runTimeout(()=>{
+   try{
+    event.player.sendMessage(
+     "§6Combine Anything loaded! Sneak + use a Stick to open the combiner."
+    );
+   }catch(e){}
+  },40);
+ }
+});
+`;
 
-    form.show(player).then((res) => {
-        if (res.canceled) return;
-        if (res.selection === 0) openCombineMenu(player);
-        if (res.selection === 1) openShopMenu(player);
-    });
+ bp.folder("scripts").file("main.js",script);
+
+ // ZIP BOTH PACKS INTO ONE MCADDON
+ status.textContent="Creating downloadable .mcaddon...";
+ const output=await zip.generateAsync({
+  type:"blob",
+  compression:"DEFLATE",
+  compressionOptions:{level:6}
+ });
+
+ const url=URL.createObjectURL(output);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="CombineEverything.mcaddon";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+ status.textContent="✓ Addon built! Check your downloads.";
+ }catch(error){
+  console.error(error);
+  status.textContent="Build failed: "+error.message;
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Build & Download CombineEverything.mcaddon";
+ }
 }
-
-function openShopMenu(player) {
-    const tier = getTier(player);
-    const form = new ActionFormData()
-        .title("Piston Upgrade Shop")
-        .body(\`Current Tier: \${tier} | XP Level: \${player.level}\`)
-        .button("Tier 2: Iron Pistons (10 XP Levels)")
-        .button("Tier 3: Diamond Pistons (30 XP Levels)")
-        .button("Tier 4: Cosmic Pistons (100 XP Levels)");
-
-    form.show(player).then((res) => {
-        if (res.canceled) return;
-        const costs =;
-        const targetTier = res.selection + 2;
-        const cost = costs[res.selection];
-
-        if (tier >= targetTier) {
-            player.sendMessage("§eYou already unlocked this piston tier!");
-        } else if (player.level >= cost) {
-            player.addLevels(-cost);
-            playerTier.set(player.id, targetTier);
-            player.sendMessage(\`§aUpgraded to Tier \${targetTier} Pistons!\`);
-            player.playSound("random.levelup");
-        } else {
-            player.sendMessage(\`§cNeed \${cost} XP Levels to upgrade!\`);
-        }
-    });
-}
-
-function openCombineMenu(player) {
-    const tier = getTier(player);
-    const form = new ActionFormData()
-        .title("Select Combination")
-        .body("Choose a fusion (requires unlocked Piston Tier):")
-        .button("[T1] Pickaxe + Minecart (Mine Blade)")
-        .button("[T1] Chestplate + Stonecutter (Razor Armor)")
-        .button("[T1] Shield + Snowball (Shield Grenade)")
-        .button("[T2] Villager + Slow Falling (Villager Copter)")
-        .button("[T2] Chorus Fruit + Clock (Fruit of Time)")
-        .button("[T2] Water + Lava Bucket (Error Bucket)")
-        .button("[T3] Spyglass + Fire Charge + Bow (Sniper)")
-        .button("[T3] Sword + Beacon + Piston (Long Saber)")
-        .button("[T3] Pearl + Crystal + Mace (Ender Hammer)")
-        .button("[T4] Bedrock + Elytra (Bomber Jetpack)")
-        .button("[T4] Bedrock + Rainbow Wool (Super Block)");
-
-    form.show(player).then((res) => {
-        if (res.canceled) return;
-        const sel = res.selection;
-        const reqTiers =;
-
-        if (tier < reqTiers[sel]) {
+</script>
+</body>
+</html>
